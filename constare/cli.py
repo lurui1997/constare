@@ -75,7 +75,13 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "-q", "--quiet", action="store_true", help="only print failing and unknown cases and the summary (human format)"
     )
-    parser.add_argument("-j", "--jobs", metavar="N", type=_positive_ascii_jobs, help="cases replayed in parallel")
+    parser.add_argument(
+        "-j",
+        "--jobs",
+        metavar="N",
+        type=_positive_ascii_jobs,
+        help="cases replayed in parallel (default: CPU count, capped at 8)",
+    )
     parser.add_argument("--keep", action="store_true", help="keep each replay directory and print where they are")
     parser.add_argument(
         "--uncontained",
