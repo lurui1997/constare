@@ -455,6 +455,12 @@ def test_help_shows_descriptions_for_abbreviated_and_combined_flags(capsys: pyte
         assert "one of: claude-code" in out
 
 
+def test_help_describes_project_default_fallback(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["--help"]) == 0
+    out = " ".join(capsys.readouterr().out.split())
+    assert "default: nearest git root above cwd, else cwd" in out
+
+
 def test_latin1_stdout_preserves_middle_dot(project: Path, agent: Scripted, monkeypatch: pytest.MonkeyPatch) -> None:
     write(project, "constare/a.toml", one("ok ✓", 'shell = "ls"\nexpect = "allow"'))
     raw = io.BytesIO()

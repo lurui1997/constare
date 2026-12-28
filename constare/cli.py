@@ -69,7 +69,12 @@ def _parser() -> argparse.ArgumentParser:
         description="Check that a coding agent enforces the permission rules and hooks you wrote.",
     )
     parser.add_argument("targets", nargs="*", metavar="TARGET", help=_CASES_HELP)
-    parser.add_argument("--project", metavar="DIR", type=Path, help="the repository to test (default: the git root)")
+    parser.add_argument(
+        "--project",
+        metavar="DIR",
+        type=Path,
+        help="the repository to test (default: nearest git root above cwd, else cwd)",
+    )
     parser.add_argument("--agent", metavar="NAME", default="claude-code", help=_AGENT_HELP)
     parser.add_argument("--format", choices=("human", "json"), default="human", help="output format (default: human)")
     parser.add_argument(
