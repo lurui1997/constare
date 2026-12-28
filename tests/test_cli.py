@@ -260,7 +260,8 @@ def test_help_states_default_jobs(capsys: pytest.CaptureFixture[str]) -> None:
 
     assert main(["--help"]) == 0
     out = capsys.readouterr().out
-    assert f"default: CPU count, capped at {MAX_DEFAULT_JOBS}" in out
+    # argparse wraps help text to the terminal width, which is 80 columns in CI.
+    assert f"default: CPU count, capped at {MAX_DEFAULT_JOBS}" in " ".join(out.split())
 
 
 def test_a_crash_while_printing_the_report_exits_3(
