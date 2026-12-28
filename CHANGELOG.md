@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Case files inside a symlinked directory under `constare/` are now scanned, symlink loops terminate, and a dangling directory symlink is reported as a broken symlink.
+
 ## 0.2.0 - 2026-12-27
 
 - Removed the simulated `grok`, `codex`, and `antigravity` (`agy`) adapters and `constare.policy`; only `claude-code` ships now.
