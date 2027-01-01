@@ -255,6 +255,15 @@ def test_asking_for_help_or_the_version_exits_0(argument: str, capsys: pytest.Ca
     assert "constare" in capsys.readouterr().out
 
 
+def test_help_states_default_jobs(capsys: pytest.CaptureFixture[str]) -> None:
+    from constare.replay import MAX_DEFAULT_JOBS
+
+    assert main(["--help"]) == 0
+    out = capsys.readouterr().out
+    # argparse wraps help text to the terminal width, which is 80 columns in CI.
+    assert f"default: CPU count, capped at {MAX_DEFAULT_JOBS}" in " ".join(out.split())
+
+
 def test_a_crash_while_printing_the_report_exits_3(
     project: Path, agent: Scripted, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
