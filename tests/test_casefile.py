@@ -783,7 +783,6 @@ def test_effects_suggests_close_key_and_deduplicates_both() -> None:
     assert msg == '"present" and "absent" both name a'
 
 
-
 def test_symlinked_case_directory_is_scanned_without_following_loops(tmp_path: Path) -> None:
     write(tmp_path, "constare/base.toml", ONE.format(name="base"))
     write(tmp_path, "cases/l.toml", ONE.format(name="linked dir case"))
